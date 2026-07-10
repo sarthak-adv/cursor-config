@@ -1,0 +1,31 @@
+---
+description: Team .cursor/ config policy — generic only, protected core files, bulk change approval
+alwaysApply: true
+---
+
+# Shared Cursor Config (team)
+
+`.cursor/` is loaded by **every contributor**. Keep it generic.
+
+## Allowed
+
+- Workflow rules (output mode, minimal scope, cost-impact)
+- Hooks (git guard, friction capture)
+- Generic, stack-agnostic agents (explain, fix, trace, plan, PR, API testing, docs, auth-protocol tracing, background-job tracing)
+- Codebase-integration rules scoped by glob (e.g. a rule that only loads for a specific framework's files)
+
+## Not allowed
+
+- Product, client, or company-specific rules
+- Personal workflow overrides (per-developer task-tracker gates, individual preferences)
+- Domain playbooks → use repo docs and `@` mentions, not shared rules
+
+## Protected core (change deliberately, via team PR)
+
+- `.cursor/rules/ponytail.mdc` — the kit's core philosophy
+
+Add your own protected files here if your team needs to guard legacy config.
+
+## Bulk `.cursor/` changes
+
+Before creating or editing **3+ files** under `.cursor/`, list the plan and get contributor approval.

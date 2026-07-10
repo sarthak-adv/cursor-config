@@ -1,0 +1,10 @@
+# Personal improvement log — never commit; each contributor keeps their own
+.cursor/improvement-log.md
+.cursor/improvement-log-archive.md
+
+# Cursor local state (not config)
+.cursor/worktrees.json
+
+# OS / editor cruft
+.DS_Store
+*.swp

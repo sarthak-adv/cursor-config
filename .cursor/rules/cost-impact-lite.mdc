@@ -1,0 +1,19 @@
+---
+description: Lightweight cost-impact — full preamble only for risky or multi-file work
+alwaysApply: true
+---
+
+# Cost-Impact (Lite)
+
+The full **⚡ What I'm about to do / 🎯 Why / 🔥 Impact / ✅ Proceed?** block is required only when:
+
+- Editing **3+ files**, or
+- Destructive/irreversible ops (DB migrations, `git reset`, force push, bulk deletes), or
+- User explicitly asks for a plan before action
+
+For **single-file fixes**, **read-only investigation**, or **one grep/read batch**:
+
+- One sentence: what you're doing and why
+- Then proceed (or ask if genuinely blocked)
+
+Do not repeat the full block on every tool call in the same turn.

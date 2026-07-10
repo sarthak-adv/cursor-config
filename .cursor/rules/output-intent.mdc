@@ -1,0 +1,21 @@
+---
+description: Honor user output mode — HTML only, no builds, minimal scope, generic not one-off
+alwaysApply: true
+---
+
+# Output Intent
+
+Detect and obey the user's **mode** from their message:
+
+| Signal | Behavior |
+|--------|----------|
+| "just give me the html" / "html only" | Output HTML in chat. **No file writes.** |
+| "just give me a prompt" / "just explain" | Text only. **No file writes.** |
+| "don't build" / "do not make changes" / "plan only" | Read-only investigation. **No edits.** |
+| "minimal" / "only what I asked" | Touch only named files/lines. No drive-by refactors. No extra paths (e.g. don't fix the list endpoint if the user named the detail endpoint). |
+| "for all X" / "not just Y" | General solution — no one-off hardcode unless explicitly requested. |
+| "only generic" / "for everyone" / "team" | Shared `.cursor/` = contributor-agnostic; see `cursor-shared-config.mdc`. |
+| Multi-phase ("Phase 1 … don't build") | Complete current phase only until user approves next. |
+| "revert" / "undo that" | Revert the specific change the user rejected; don't argue to keep it. |
+
+When ambiguous, ask once — then follow the answer strictly.

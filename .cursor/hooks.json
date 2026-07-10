@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/git-guard.sh",
+        "matcher": "git push --force|git push -f |git reset --hard|git clean -f"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/capture-friction.sh",
+        "timeout": 15
+      }
+    ]
+  }
+}
